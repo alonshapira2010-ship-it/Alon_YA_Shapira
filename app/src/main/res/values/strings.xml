@@ -1,8 +1,9 @@
 <resources>
     <string name="app_name">ApplicationAlon</string>
-    <string name="being_israeli">להיות ישראלי</string>
-    <string name="explanation">ישראל מסמלת עבורי את הבית בו אני גר. את המקום שמגיל צעיר גדלתי בו עד היום. המקום בו חוויתי
-    את כל האירועים: האישיים והמדיניים. יש הרבה מאוד מנהגים ישראליים שאני עושה ביום יום. חגים לאומיים לדוגמה.
-     להסתובב כאן ולהרגיש שייך לאנשים פה ממש עושה טוב. תחושת הקרבה לאנשים מסביב בישראל היא תחושה חמה ואין אותה בהרבה מקומות אחרים בעולם.
-        ולהרגיש שזה המקום שלך חשוב מאוד גם כן.</string>
+    <string name="user_name">ישראל ישראלי</string>
+    <string name="send_message">שלח הודעה</string>
+    <string name="follow">עקוב</string>
+    <string name="following">במעקב</string>
+    <string name="opening_chat">פותח צ\'אט...</string>
+    <string name="started_following">התחלת לעקוב!</string>
 </resources>
