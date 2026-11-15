@@ -1,23 +1,30 @@
 package com.alon.applicationalon;
 
+import static android.view.View.INVISIBLE;
+import static android.view.View.VISIBLE;
+
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.CompoundButton;
+import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.ViewTreeLifecycleOwner;
 
-public class MainActivity extends AppCompatActivity implements View.OnClickListener {
+public class MainActivity extends AppCompatActivity implements View.OnClickListener, CompoundButton.OnCheckedChangeListener {
 
     private TextView tvUserName;
     private Button btnSendMessage;
     private Button btnFollow;
+    private Switch swSwitch;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -35,6 +42,9 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         btnSendMessage.setOnClickListener(this);
         btnFollow.setOnClickListener(this);
 
+        swSwitch= findViewById(R.id.swSwitch);
+        swSwitch.setOnCheckedChangeListener(this);
+
     }
 
     @Override
@@ -45,6 +55,22 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         else if (viewId==R.id.btnFollow) {
             Toast.makeText(this, R.string.started_following, Toast.LENGTH_SHORT).show();
             btnFollow.setText(R.string.following);
+        }
+    }
+
+    @Override
+    public void onCheckedChanged(@NonNull CompoundButton compoundButton, boolean b) {
+
+        if (b) {
+            Toast.makeText(this, "ON", Toast.LENGTH_SHORT).show();
+            btnFollow.setVisibility(VISIBLE);
+            btnSendMessage.setVisibility(VISIBLE);
+        }
+        else {
+            Toast.makeText(this, "OFF", Toast.LENGTH_SHORT).show();
+            btnFollow.setVisibility(INVISIBLE);
+            btnSendMessage.setVisibility(INVISIBLE);
+
         }
     }
 }
