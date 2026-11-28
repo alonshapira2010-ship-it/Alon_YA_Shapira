@@ -7,15 +7,6 @@
     android:layout_height="match_parent"
     tools:context=".MainActivity">
 
-    <TextView
-        android:id="@+id/tvUserName"
-        android:layout_width="179dp"
-        android:layout_height="42dp"
-        android:layout_marginTop="24dp"
-        android:textSize="30sp"
-        app:layout_constraintEnd_toStartOf="@+id/guidelineVertical2"
-        app:layout_constraintStart_toStartOf="@+id/guidelineVertical1"
-        app:layout_constraintTop_toTopOf="parent" />
 
 
     <Button
@@ -65,6 +56,39 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@+id/guidelineVertical2"
         app:layout_constraintStart_toStartOf="@+id/guidelineVertical1" />
+
+
+    <SeekBar
+        android:id="@+id/sbSeekBar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="24dp"
+        android:max="100"
+        android:progress="100"
+        app:layout_constraintBottom_toTopOf="@+id/btnSendMessage"
+        app:layout_constraintEnd_toStartOf="@+id/guidelineVertical2"
+        app:layout_constraintStart_toStartOf="@+id/guidelineVertical1" />
+
+    <ImageView
+        android:id="@+id/imgFalafel"
+        android:layout_width="162dp"
+        android:layout_height="268dp"
+        app:layout_constraintBottom_toTopOf="@+id/sbSeekBar"
+        app:layout_constraintEnd_toStartOf="@+id/guidelineVertical2"
+        app:layout_constraintHorizontal_bias="0.497"
+        app:layout_constraintStart_toStartOf="@+id/guidelineVertical1"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@drawable/falafel" />
+
+    <ImageView
+        android:id="@+id/imgHaifa"
+        android:layout_width="244dp"
+        android:layout_height="238dp"
+        app:layout_constraintBottom_toTopOf="@+id/sbSeekBar"
+        app:layout_constraintEnd_toStartOf="@+id/guidelineVertical2"
+        app:layout_constraintStart_toStartOf="@+id/guidelineVertical1"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@drawable/haifa" />
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -7,6 +7,8 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.CompoundButton;
+import android.widget.ImageView;
+import android.widget.SeekBar;
 import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -19,12 +21,15 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.ViewTreeLifecycleOwner;
 
-public class MainActivity extends AppCompatActivity implements View.OnClickListener, CompoundButton.OnCheckedChangeListener {
+public class MainActivity extends AppCompatActivity implements View.OnClickListener, CompoundButton.OnCheckedChangeListener, SeekBar.OnSeekBarChangeListener {
 
-    private TextView tvUserName;
     private Button btnSendMessage;
     private Button btnFollow;
     private Switch swSwitch;
+
+    private SeekBar sbSeekBar;
+    private ImageView imgFalafel;
+    private ImageView imgHaifa;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,7 +41,6 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-        tvUserName=findViewById(R.id.tvUserName);
         btnSendMessage=findViewById(R.id.btnSendMessage);
         btnFollow= findViewById(R.id.btnFollow);
         btnSendMessage.setOnClickListener(this);
@@ -44,6 +48,16 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
         swSwitch= findViewById(R.id.swSwitch);
         swSwitch.setOnCheckedChangeListener(this);
+
+        sbSeekBar = findViewById(R.id.sbSeekBar);
+        imgFalafel = findViewById(R.id.imgFalafel);
+        imgHaifa = findViewById(R.id.imgHaifa);
+
+        sbSeekBar.setOnSeekBarChangeListener(this);
+        float initialProgress = (float) sbSeekBar.getProgress() / sbSeekBar.getMax();
+        imgFalafel.setAlpha(initialProgress);       // תמונה ראשונה מקבלת את הערך ההתחלתי
+        imgHaifa.setAlpha(1.0f - initialProgress);
+
 
     }
 
@@ -72,5 +86,24 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
             btnSendMessage.setVisibility(INVISIBLE);
 
         }
+    }
+
+    @Override
+    public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+        float alpha = (float) progress / seekBar.getMax();
+
+        imgFalafel.setAlpha(alpha);
+
+        imgHaifa.setAlpha(1.0f - alpha);
+    }
+
+    @Override
+    public void onStartTrackingTouch(SeekBar seekBar) {
+
+    }
+
+    @Override
+    public void onStopTrackingTouch(SeekBar seekBar) {
+
     }
 }
