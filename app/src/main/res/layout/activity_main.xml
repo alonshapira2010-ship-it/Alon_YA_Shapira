@@ -90,5 +90,57 @@
         app:layout_constraintTop_toTopOf="parent"
         app:srcCompat="@drawable/haifa" />
 
+    <TextView
+        android:id="@+id/tvGame"
+        android:layout_width="73dp"
+        android:layout_height="42dp"
+        android:layout_marginTop="61dp"
+        android:text="@string/game"
+        android:textSize="16sp"
+        app:layout_constraintEnd_toStartOf="@+id/guidelineVertical2"
+        app:layout_constraintTop_toBottomOf="@+id/btnFollow" />
+
+    <EditText
+        android:id="@+id/etGuess"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="61dp"
+        android:ems="10"
+        android:inputType="number"
+        android:text="הכנס מספר:"
+        app:layout_constraintEnd_toStartOf="@+id/tvGame"
+        app:layout_constraintStart_toStartOf="@+id/guidelineVertical1"
+        app:layout_constraintTop_toBottomOf="@+id/btnFollow" />
+
+    <Button
+        android:id="@+id/btnGuess"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="15dp"
+        android:text="בדוק ניחוש!"
+        app:layout_constraintEnd_toStartOf="@+id/guidelineVertical2"
+        app:layout_constraintStart_toStartOf="@+id/guidelineVertical1"
+        app:layout_constraintTop_toBottomOf="@+id/etGuess" />
+
+    <TextView
+        android:id="@+id/tvMessage"
+        android:layout_width="93dp"
+        android:layout_height="80dp"
+        android:layout_marginTop="24dp"
+        android:text=""
+        app:layout_constraintEnd_toStartOf="@+id/btnGuess"
+        app:layout_constraintStart_toStartOf="@+id/guidelineVertical1"
+        app:layout_constraintTop_toBottomOf="@+id/etGuess" />
+
+    <Button
+        android:id="@+id/btnPlayAgain"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/playAgain"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@+id/swSwitch"
+        app:layout_constraintEnd_toStartOf="@+id/guidelineVertical2"
+        app:layout_constraintStart_toStartOf="@+id/guidelineVertical1" />
+
 
 </androidx.constraintlayout.widget.ConstraintLayout>

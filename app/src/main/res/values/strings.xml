@@ -6,4 +6,6 @@
     <string name="following">במעקב</string>
     <string name="opening_chat">פותח צ\'אט...</string>
     <string name="started_following">התחלת לעקוב!</string>
+    <string name="game"> נחש את המספר:</string>
+    <string name="playAgain"> שחק שוב!</string>
 </resources>

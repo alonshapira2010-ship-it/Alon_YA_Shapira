@@ -7,6 +7,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.CompoundButton;
+import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.SeekBar;
 import android.widget.Switch;
@@ -30,6 +31,14 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     private SeekBar sbSeekBar;
     private ImageView imgFalafel;
     private ImageView imgHaifa;
+
+    private int secretNumber;
+    private int attempts = 0;
+    private EditText etGuess;
+    private Button btnGuess;
+    private TextView tvMessage;
+    private Button btnPlayAgain;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -58,7 +67,57 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         imgFalafel.setAlpha(initialProgress);       // תמונה ראשונה מקבלת את הערך ההתחלתי
         imgHaifa.setAlpha(1.0f - initialProgress);
 
+        etGuess = findViewById(R.id.etGuess);
+        btnGuess = findViewById(R.id.btnGuess);
+        btnPlayAgain = findViewById(R.id.btnPlayAgain);
+        tvMessage = findViewById(R.id.tvMessage);
 
+        startNewGame();
+
+        btnGuess.setOnClickListener(new View.OnClickListener(){
+            @Override
+            public void onClick(View v){
+                String userText = etGuess.getText().toString();
+
+                // בדיקה שהתיבה לא ריקה
+                if (userText.isEmpty()) {
+                    tvMessage.setText("אנא הכנס מספר!");
+                    return;
+                }
+
+                // המרת הטקסט למספר שלם והעלאת המונה
+                int numberGuessed = Integer.parseInt(userText);
+                attempts++;
+
+                // השוואה למספר הסודי
+                if (numberGuessed > secretNumber) {
+                    tvMessage.setText("המספר גדול מדי, נסה מספר קטן יותר ");
+                } else if ( numberGuessed< secretNumber) {
+                    tvMessage.setText("המספר קטן מדי, נסה מספר גדול יותר ️");
+                } else {
+                    // ניצחון!
+                    tvMessage.setText("כל הכבוד! גילית את המספר ב-" + attempts + " ניסיונות! ");
+                    btnGuess.setEnabled(false);           // השבתת כפתור הניחוש
+                    btnPlayAgain.setVisibility(View.VISIBLE);
+                }
+            }
+        });
+        btnPlayAgain.setOnClickListener(new View.OnClickListener(){
+            @Override
+            public void onClick(View v){
+                startNewGame();
+            }
+        });
+
+    }
+    private void startNewGame() {
+        secretNumber= (int)(Math.random()*100)+1;
+        attempts = 0;
+
+        etGuess.setText("");
+        tvMessage.setText("הכנס מספר בין 1 ל-100 ונסה לנחש!");
+        btnGuess.setEnabled(true);
+        btnPlayAgain.setVisibility(View.GONE);
     }
 
     @Override
