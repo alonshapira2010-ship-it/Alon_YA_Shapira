@@ -21,16 +21,12 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.ViewTreeLifecycleOwner;
+import android.content.res.ColorStateList;
+import androidx.core.content.ContextCompat;
 
-public class MainActivity extends AppCompatActivity implements View.OnClickListener, CompoundButton.OnCheckedChangeListener, SeekBar.OnSeekBarChangeListener {
+public class MainActivity extends AppCompatActivity {
 
-    private Button btnSendMessage;
-    private Button btnFollow;
-    private Switch swSwitch;
 
-    private SeekBar sbSeekBar;
-    private ImageView imgFalafel;
-    private ImageView imgHaifa;
 
     private int secretNumber;
     private int attempts = 0;
@@ -38,6 +34,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     private Button btnGuess;
     private TextView tvMessage;
     private Button btnPlayAgain;
+    private TextView tvAttempts;
 
 
     @Override
@@ -50,27 +47,15 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-        btnSendMessage=findViewById(R.id.btnSendMessage);
-        btnFollow= findViewById(R.id.btnFollow);
-        btnSendMessage.setOnClickListener(this);
-        btnFollow.setOnClickListener(this);
 
-        swSwitch= findViewById(R.id.swSwitch);
-        swSwitch.setOnCheckedChangeListener(this);
 
-        sbSeekBar = findViewById(R.id.sbSeekBar);
-        imgFalafel = findViewById(R.id.imgFalafel);
-        imgHaifa = findViewById(R.id.imgHaifa);
 
-        sbSeekBar.setOnSeekBarChangeListener(this);
-        float initialProgress = (float) sbSeekBar.getProgress() / sbSeekBar.getMax();
-        imgFalafel.setAlpha(initialProgress);       // תמונה ראשונה מקבלת את הערך ההתחלתי
-        imgHaifa.setAlpha(1.0f - initialProgress);
 
         etGuess = findViewById(R.id.etGuess);
         btnGuess = findViewById(R.id.btnGuess);
         btnPlayAgain = findViewById(R.id.btnPlayAgain);
         tvMessage = findViewById(R.id.tvMessage);
+        tvAttempts= findViewById(R.id.tvAttempts);
 
         startNewGame();
 
@@ -88,16 +73,20 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
                 // המרת הטקסט למספר שלם והעלאת המונה
                 int numberGuessed = Integer.parseInt(userText);
                 attempts++;
+                etGuess.setText("");
 
                 // השוואה למספר הסודי
                 if (numberGuessed > secretNumber) {
-                    tvMessage.setText("המספר גדול מדי, נסה מספר קטן יותר ");
+                    tvMessage.setText(getString(R.string.higherThanNeeded));
+                    tvAttempts.setText(getString(R.string.attemptCounter)+" "+ attempts);
                 } else if ( numberGuessed< secretNumber) {
-                    tvMessage.setText("המספר קטן מדי, נסה מספר גדול יותר ️");
+                    tvMessage.setText(getString(R.string.lowerThanNeeded));
+                    tvAttempts.setText(getString(R.string.attemptCounter)+" "+ attempts);
                 } else {
-                    // ניצחון!
-                    tvMessage.setText("כל הכבוד! גילית את המספר ב-" + attempts + " ניסיונות! ");
-                    btnGuess.setEnabled(false);           // השבתת כפתור הניחוש
+                    tvAttempts.setVisibility(View.GONE);
+                    tvMessage.setText("כל הכבוד! גילית את המספר הנכון ב-" + attempts + " ניסיונות! ");
+                    btnGuess.setEnabled(false);
+                    btnGuess.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(MainActivity.this, R.color.gray)));
                     btnPlayAgain.setVisibility(View.VISIBLE);
                 }
             }
@@ -117,52 +106,15 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         etGuess.setText("");
         tvMessage.setText("הכנס מספר בין 1 ל-100 ונסה לנחש!");
         btnGuess.setEnabled(true);
+        tvAttempts.setVisibility(VISIBLE);
+        tvAttempts.setText(getString(R.string.attemptCounter)+" "+ attempts);
+        btnGuess.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.lightBlue)));
         btnPlayAgain.setVisibility(View.GONE);
     }
 
-    @Override
-    public void onClick(View v) {
-        int viewId= v.getId();
-        if(viewId==R.id.btnSendMessage)
-            Toast.makeText(this, R.string.opening_chat, Toast.LENGTH_LONG).show();
-        else if (viewId==R.id.btnFollow) {
-            Toast.makeText(this, R.string.started_following, Toast.LENGTH_SHORT).show();
-            btnFollow.setText(R.string.following);
-        }
-    }
 
-    @Override
-    public void onCheckedChanged(@NonNull CompoundButton compoundButton, boolean b) {
 
-        if (b) {
-            Toast.makeText(this, "ON", Toast.LENGTH_SHORT).show();
-            btnFollow.setVisibility(VISIBLE);
-            btnSendMessage.setVisibility(VISIBLE);
-        }
-        else {
-            Toast.makeText(this, "OFF", Toast.LENGTH_SHORT).show();
-            btnFollow.setVisibility(INVISIBLE);
-            btnSendMessage.setVisibility(INVISIBLE);
 
-        }
-    }
 
-    @Override
-    public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
-        float alpha = (float) progress / seekBar.getMax();
 
-        imgFalafel.setAlpha(alpha);
-
-        imgHaifa.setAlpha(1.0f - alpha);
-    }
-
-    @Override
-    public void onStartTrackingTouch(SeekBar seekBar) {
-
-    }
-
-    @Override
-    public void onStopTrackingTouch(SeekBar seekBar) {
-
-    }
 }

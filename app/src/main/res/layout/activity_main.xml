@@ -5,31 +5,8 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/beige"
     tools:context=".MainActivity">
-
-
-
-    <Button
-        android:id="@+id/btnSendMessage"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="ButtonSend"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@+id/guidelineVertical2"
-        app:layout_constraintStart_toStartOf="@+id/guidelineVertical1"
-        app:layout_constraintTop_toTopOf="parent" />
-
-
-    <Button
-        android:id="@+id/btnFollow"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:text="ButtonFollow"
-        app:layout_constraintEnd_toStartOf="@+id/guidelineVertical2"
-        app:layout_constraintStart_toStartOf="@+id/guidelineVertical1"
-        app:layout_constraintTop_toBottomOf="@+id/btnSendMessage" />
-
 
 
     <androidx.constraintlayout.widget.Guideline
@@ -46,89 +23,58 @@
         android:orientation="vertical"
         app:layout_constraintGuide_end="16dp" />
 
-    <Switch
-        android:id="@+id/swSwitch"
+    <TextView
+        android:id="@+id/tvTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="24dp"
-        android:text="Switch"
-        android:checked="true"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@+id/guidelineVertical2"
-        app:layout_constraintStart_toStartOf="@+id/guidelineVertical1" />
-
-
-    <SeekBar
-        android:id="@+id/sbSeekBar"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="24dp"
-        android:max="100"
-        android:progress="100"
-        app:layout_constraintBottom_toTopOf="@+id/btnSendMessage"
-        app:layout_constraintEnd_toStartOf="@+id/guidelineVertical2"
-        app:layout_constraintStart_toStartOf="@+id/guidelineVertical1" />
-
-    <ImageView
-        android:id="@+id/imgFalafel"
-        android:layout_width="162dp"
-        android:layout_height="268dp"
-        app:layout_constraintBottom_toTopOf="@+id/sbSeekBar"
-        app:layout_constraintEnd_toStartOf="@+id/guidelineVertical2"
-        app:layout_constraintHorizontal_bias="0.497"
-        app:layout_constraintStart_toStartOf="@+id/guidelineVertical1"
-        app:layout_constraintTop_toTopOf="parent"
-        app:srcCompat="@drawable/falafel" />
-
-    <ImageView
-        android:id="@+id/imgHaifa"
-        android:layout_width="244dp"
-        android:layout_height="238dp"
-        app:layout_constraintBottom_toTopOf="@+id/sbSeekBar"
+        android:layout_marginTop="8dp"
+        android:text="@string/guessingGame"
+        android:textSize="30sp"
+        android:textColor="@color/black"
+        android:textStyle="bold"
         app:layout_constraintEnd_toStartOf="@+id/guidelineVertical2"
         app:layout_constraintStart_toStartOf="@+id/guidelineVertical1"
-        app:layout_constraintTop_toTopOf="parent"
-        app:srcCompat="@drawable/haifa" />
+        app:layout_constraintTop_toTopOf="parent" />
+
 
     <TextView
         android:id="@+id/tvGame"
         android:layout_width="73dp"
         android:layout_height="42dp"
-        android:layout_marginTop="61dp"
+        android:layout_marginTop="32dp"
+        android:layout_marginEnd="8dp"
         android:text="@string/game"
         android:textSize="16sp"
+        android:textColor="@color/black"
         app:layout_constraintEnd_toStartOf="@+id/guidelineVertical2"
-        app:layout_constraintTop_toBottomOf="@+id/btnFollow" />
+        app:layout_constraintTop_toBottomOf="@+id/tvTitle" />
+
 
     <EditText
         android:id="@+id/etGuess"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="61dp"
+        android:layout_marginTop="50dp"
         android:ems="10"
         android:inputType="number"
-        android:text="הכנס מספר:"
-        app:layout_constraintEnd_toStartOf="@+id/tvGame"
+        android:text=""
+        android:hint="הכנס מספר"
+        android:textColorHint="@color/black"
+        android:textColor="@color/black"
+        app:layout_constraintEnd_toStartOf="@+id/guidelineVertical2"
         app:layout_constraintStart_toStartOf="@+id/guidelineVertical1"
-        app:layout_constraintTop_toBottomOf="@+id/btnFollow" />
+        app:layout_constraintTop_toBottomOf="@+id/tvTitle" />
 
     <Button
         android:id="@+id/btnGuess"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="15dp"
-        android:text="בדוק ניחוש!"
+        android:text="@string/checkGuess"
+        android:backgroundTint="@color/lightBlue"
+        android:textColor="@color/white"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@+id/guidelineVertical2"
-        app:layout_constraintStart_toStartOf="@+id/guidelineVertical1"
-        app:layout_constraintTop_toBottomOf="@+id/etGuess" />
-
-    <TextView
-        android:id="@+id/tvMessage"
-        android:layout_width="93dp"
-        android:layout_height="80dp"
-        android:layout_marginTop="24dp"
-        android:text=""
-        app:layout_constraintEnd_toStartOf="@+id/btnGuess"
         app:layout_constraintStart_toStartOf="@+id/guidelineVertical1"
         app:layout_constraintTop_toBottomOf="@+id/etGuess" />
 
@@ -136,11 +82,37 @@
         android:id="@+id/btnPlayAgain"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
         android:text="@string/playAgain"
-        android:visibility="gone"
-        app:layout_constraintBottom_toTopOf="@+id/swSwitch"
+        android:visibility="visible"
+        android:backgroundTint="@color/darkGreen"
         app:layout_constraintEnd_toStartOf="@+id/guidelineVertical2"
-        app:layout_constraintStart_toStartOf="@+id/guidelineVertical1" />
+        app:layout_constraintStart_toStartOf="@+id/guidelineVertical1"
+        app:layout_constraintTop_toBottomOf="@+id/btnGuess" />
+
+    <TextView
+        android:id="@+id/tvMessage"
+        android:layout_width="174dp"
+        android:layout_height="162dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="50dp"
+        android:textSize="20sp"
+        android:text=""
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="@+id/guidelineVertical1"
+        app:layout_constraintTop_toBottomOf="@+id/etGuess" />
+
+    <TextView
+        android:id="@+id/tvAttempts"
+        android:layout_width="95dp"
+        android:layout_height="48dp"
+        android:layout_marginTop="24dp"
+        android:layout_marginEnd="16dp"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:text="@string/attemptCounter"
+        app:layout_constraintEnd_toStartOf="@+id/guidelineVertical2"
+        app:layout_constraintTop_toBottomOf="@+id/etGuess" />
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>
