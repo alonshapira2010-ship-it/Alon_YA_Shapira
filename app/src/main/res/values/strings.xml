@@ -6,12 +6,11 @@
     <string name="following">במעקב</string>
     <string name="opening_chat">פותח צ\'אט...</string>
     <string name="started_following">התחלת לעקוב!</string>
-    <string name="game"> נחש את המספר:</string>
-    <string name="checkGuess">בדוק ניחוש</string>
-    <string name="playAgain"> שחק שוב!</string>
-    <string name="guessingGame">משחק ניחושים</string>
-    <string name="higherThanNeeded">המספר גדול מדי, נסה מספר קטן יותר ⬇️</string>
-    <string name="lowerThanNeeded"> המספר קטן מדי, נסה מספר גדול יותר ⬆️</string>
-    <string name="attemptCounter">מספר נסיונות נוכחי:</string>
+
+    <string name="frozen">❄️ קפוא</string>
+    <string name="cold">💧 קר</string>
+    <string name="hot">☀️ חם</string>
+    <string name="boiling">🔥 רותח</string>
+    <string name="win">🏆 כל הכבוד! הצלחת!</string>
 
 </resources>

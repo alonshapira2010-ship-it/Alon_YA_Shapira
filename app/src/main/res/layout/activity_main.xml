@@ -1,118 +1,163 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/beige"
-    tools:context=".MainActivity">
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="24dp"
+    android:background="#F1F5F9"
+    android:id="@+id/main">
 
-
-    <androidx.constraintlayout.widget.Guideline
-        android:id="@+id/guidelineVertical1"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        app:layout_constraintGuide_begin="16dp" />
-
-    <androidx.constraintlayout.widget.Guideline
-        android:id="@+id/guidelineVertical2"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        app:layout_constraintGuide_end="16dp" />
-
+    <!-- Game title -->
     <TextView
         android:id="@+id/tvTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:text="@string/guessingGame"
-        android:textSize="30sp"
-        android:textColor="@color/black"
+        android:text="נחש את המספר"
+        android:textSize="32sp"
         android:textStyle="bold"
-        app:layout_constraintEnd_toStartOf="@+id/guidelineVertical2"
-        app:layout_constraintStart_toStartOf="@+id/guidelineVertical1"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:textColor="#172554" />
 
-
+    <!-- Instructions -->
     <TextView
-        android:id="@+id/tvGame"
-        android:layout_width="73dp"
-        android:layout_height="42dp"
-        android:layout_marginTop="32dp"
-        android:layout_marginEnd="8dp"
-        android:text="@string/game"
-        android:textSize="16sp"
-        android:textColor="@color/black"
-        app:layout_constraintEnd_toStartOf="@+id/guidelineVertical2"
-        app:layout_constraintTop_toBottomOf="@+id/tvTitle" />
-
-
-    <EditText
-        android:id="@+id/etGuess"
+        android:id="@+id/tvInstructions"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="50dp"
-        android:ems="10"
-        android:inputType="number"
-        android:text=""
-        android:hint="הכנס מספר"
-        android:textColorHint="@color/black"
-        android:textColor="@color/black"
-        app:layout_constraintEnd_toStartOf="@+id/guidelineVertical2"
-        app:layout_constraintStart_toStartOf="@+id/guidelineVertical1"
-        app:layout_constraintTop_toBottomOf="@+id/tvTitle" />
+        android:layout_marginTop="8dp"
+        android:text="בחר מספר בין 1 ל-100"
+        android:textSize="18sp"
+        android:textColor="#64748B" />
 
-    <Button
-        android:id="@+id/btnGuess"
-        android:layout_width="wrap_content"
+    <!-- Number selection -->
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="15dp"
-        android:text="@string/checkGuess"
-        android:backgroundTint="@color/lightBlue"
-        android:textColor="@color/white"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@+id/guidelineVertical2"
-        app:layout_constraintStart_toStartOf="@+id/guidelineVertical1"
-        app:layout_constraintTop_toBottomOf="@+id/etGuess" />
+        android:layout_marginTop="48dp"
+        android:orientation="horizontal"
+        android:layoutDirection="ltr"
+        android:gravity="center_vertical">
 
-    <Button
-        android:id="@+id/btnPlayAgain"
+        <Button
+            android:id="@+id/btnMinus10"
+            android:layout_width="54dp"
+            android:layout_height="56dp"
+            android:padding="0dp"
+            android:maxLines="1"
+            android:text="−10"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#1E40AF"
+            android:contentDescription="הקטנת המספר בעשר" />
+
+        <Button
+            android:id="@+id/btnMinus"
+            android:layout_width="46dp"
+            android:layout_height="56dp"
+            android:layout_marginStart="4dp"
+            android:padding="0dp"
+            android:text="−"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#2563EB"
+            android:contentDescription="הקטנת המספר" />
+
+        <TextView
+            android:id="@+id/tvNumber"
+            android:layout_width="0dp"
+            android:layout_height="82dp"
+            android:layout_weight="1"
+            android:layout_marginHorizontal="6dp"
+            android:gravity="center"
+            android:background="#FFFFFF"
+            android:text="50"
+            android:textSize="40sp"
+            android:textStyle="bold"
+            android:textColor="#172554" />
+
+
+        <Button
+            android:id="@+id/btnPlus"
+            android:layout_width="46dp"
+            android:layout_height="56dp"
+            android:layout_marginEnd="4dp"
+            android:padding="0dp"
+            android:text="+"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#2563EB"
+            android:contentDescription="הגדלת המספר" />
+
+        <Button
+            android:id="@+id/btnPlus10"
+            android:layout_width="54dp"
+            android:layout_height="56dp"
+            android:padding="0dp"
+            android:maxLines="1"
+            android:text="+10"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#1E40AF"
+            android:contentDescription="הגדלת המספר בעשר" />
+
+    </LinearLayout>
+
+    <ImageView
+        android:id="@+id/imgTrophy"
+        android:layout_width="96dp"
+        android:layout_height="96dp"
+        android:layout_marginTop="16dp"
+        android:src="@drawable/trophy"
+        android:visibility="gone"
+        android:contentDescription="גביע ניצחון" />
+    <!-- Attempts counter -->
+    <TextView
+        android:id="@+id/tvCounter"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
-        android:text="@string/playAgain"
-        android:visibility="visible"
-        android:backgroundTint="@color/darkGreen"
-        app:layout_constraintEnd_toStartOf="@+id/guidelineVertical2"
-        app:layout_constraintStart_toStartOf="@+id/guidelineVertical1"
-        app:layout_constraintTop_toBottomOf="@+id/btnGuess" />
+        android:text="מספר ניסיונות: 0"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="#475569" />
 
+    <!-- Feedback message -->
     <TextView
         android:id="@+id/tvMessage"
-        android:layout_width="174dp"
-        android:layout_height="162dp"
-        android:layout_marginStart="8dp"
-        android:layout_marginTop="50dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="40dp"
+        android:gravity="center"
+        android:padding="16dp"
+        android:background="#E0E7FF"
+        android:text="האם תצליח לנחש?"
         android:textSize="20sp"
-        android:text=""
-        android:textStyle="bold"
-        app:layout_constraintStart_toStartOf="@+id/guidelineVertical1"
-        app:layout_constraintTop_toBottomOf="@+id/etGuess" />
+        android:textColor="#3730A3" />
 
-    <TextView
-        android:id="@+id/tvAttempts"
-        android:layout_width="95dp"
-        android:layout_height="48dp"
+    <!-- Check button -->
+    <Button
+        android:id="@+id/btnCheck"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
         android:layout_marginTop="24dp"
-        android:layout_marginEnd="16dp"
-        android:textSize="13sp"
-        android:textStyle="bold"
-        android:text="@string/attemptCounter"
-        app:layout_constraintEnd_toStartOf="@+id/guidelineVertical2"
-        app:layout_constraintTop_toBottomOf="@+id/etGuess" />
+        android:text="בדוק"
+        android:textSize="22sp"
+        android:textColor="#FFFFFF"
+        android:backgroundTint="#2563EB" />
 
+    <!-- New game button -->
+    <Button
+        android:id="@+id/btnNewGame"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_marginTop="12dp"
+        android:text="משחק חדש"
+        android:textSize="22sp"
+        android:textColor="#FFFFFF"
+        android:backgroundTint="#475569" />
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+</LinearLayout>

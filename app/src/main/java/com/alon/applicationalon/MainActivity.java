@@ -1,41 +1,28 @@
 package com.alon.applicationalon;
 
-import static android.view.View.INVISIBLE;
-import static android.view.View.VISIBLE;
-
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
-import android.widget.CompoundButton;
-import android.widget.EditText;
 import android.widget.ImageView;
-import android.widget.SeekBar;
-import android.widget.Switch;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
-import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
-import androidx.lifecycle.ViewTreeLifecycleOwner;
-import android.content.res.ColorStateList;
 import androidx.core.content.ContextCompat;
 
 public class MainActivity extends AppCompatActivity {
 
+    private static final String TAG = "RinatMainActivity";
+    Button btnPlus, btnMinus, btnCheck, btnNewGame, btnPlus10, btnMinus10;
+    TextView tvNumber, tvMessage, tvCounter;
+    ImageView imgTrophy;
 
-
-    private int secretNumber;
-    private int attempts = 0;
-    private EditText etGuess;
-    private Button btnGuess;
-    private TextView tvMessage;
-    private Button btnPlayAgain;
-    private TextView tvAttempts;
-
+    // Game variables
+    int counter, randomNumber;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -48,73 +35,161 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
+        initViews();
 
+        initListeners();
 
+        newGame();
+    }
 
-        etGuess = findViewById(R.id.etGuess);
-        btnGuess = findViewById(R.id.btnGuess);
-        btnPlayAgain = findViewById(R.id.btnPlayAgain);
+    private void newGame() {
+        counter = 0;
+        randomNumber = (int)(Math.random()*100)+1; //1-100
+        tvNumber.setText(50+"");
+        tvCounter.setText("מספר ניסיונות: " + counter);
+        tvMessage.setText("האם תצליח לנחש?");
+
+        tvMessage.setTextColor(ContextCompat.getColor(this, R.color.defaultColor));
+
+        Log.d(TAG,randomNumber+"");
+
+        imgTrophy.setVisibility(View.GONE);
+        btnPlus.setEnabled(true);
+        btnMinus.setEnabled(true);
+        btnCheck.setEnabled(true);
+        btnPlus10.setEnabled(true);
+        btnMinus10.setEnabled(true);
+    }
+
+    private void initViews() {
+        btnPlus = findViewById(R.id.btnPlus);
+        btnMinus = findViewById(R.id.btnMinus);
+        btnCheck = findViewById(R.id.btnCheck);
+        btnNewGame = findViewById(R.id.btnNewGame);
+        btnPlus10= findViewById(R.id.btnPlus10);
+        btnMinus10= findViewById(R.id.btnMinus10);
+
+        tvNumber = findViewById(R.id.tvNumber);
         tvMessage = findViewById(R.id.tvMessage);
-        tvAttempts= findViewById(R.id.tvAttempts);
+        tvCounter = findViewById(R.id.tvCounter);
 
-        startNewGame();
+        imgTrophy=findViewById(R.id.imgTrophy);
+    }
 
-        btnGuess.setOnClickListener(new View.OnClickListener(){
+    private void initListeners() {
+        btnPlus.setOnClickListener(new View.OnClickListener() {
             @Override
-            public void onClick(View v){
-                String userText = etGuess.getText().toString();
-
-                // בדיקה שהתיבה לא ריקה
-                if (userText.isEmpty()) {
-                    tvMessage.setText("אנא הכנס מספר!");
-                    return;
-                }
-
-                // המרת הטקסט למספר שלם והעלאת המונה
-                int numberGuessed = Integer.parseInt(userText);
-                attempts++;
-                etGuess.setText("");
-
-                // השוואה למספר הסודי
-                if (numberGuessed > secretNumber) {
-                    tvMessage.setText(getString(R.string.higherThanNeeded));
-                    tvAttempts.setText(getString(R.string.attemptCounter)+" "+ attempts);
-                } else if ( numberGuessed< secretNumber) {
-                    tvMessage.setText(getString(R.string.lowerThanNeeded));
-                    tvAttempts.setText(getString(R.string.attemptCounter)+" "+ attempts);
-                } else {
-                    tvAttempts.setVisibility(View.GONE);
-                    tvMessage.setText("כל הכבוד! גילית את המספר הנכון ב-" + attempts + " ניסיונות! ");
-                    btnGuess.setEnabled(false);
-                    btnGuess.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(MainActivity.this, R.color.gray)));
-                    btnPlayAgain.setVisibility(View.VISIBLE);
+            public void onClick(View view) {
+                String currentNumber = tvNumber.getText().toString();
+                int currentIntNumber = Integer.parseInt(currentNumber);
+                // לא לעלות מעל 100
+                if (currentIntNumber < 100) {
+                    currentIntNumber++;
+                    tvNumber.setText(String.format("%d", currentIntNumber));
                 }
             }
         });
-        btnPlayAgain.setOnClickListener(new View.OnClickListener(){
+        btnMinus.setOnClickListener(new View.OnClickListener() {
             @Override
-            public void onClick(View v){
-                startNewGame();
+            public void onClick(View view) {
+                String currentNumber = tvNumber.getText().toString();
+                int currentIntNumber = Integer.parseInt(currentNumber);
+                // לא לרדת מתחת ל 1
+                if (currentIntNumber > 1) {
+                    currentIntNumber--;
+                    tvNumber.setText(String.format("%d", currentIntNumber));
+                }
+            }
+        });
+        btnPlus10.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                String currentNumber = tvNumber.getText().toString();
+                int currentIntNumber = Integer.parseInt(currentNumber);
+                if (currentIntNumber < 91) {
+                    currentIntNumber+=10;
+                    tvNumber.setText(String.format("%d", currentIntNumber));
+                }
+            }
+        });
+        btnMinus10.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                String currentNumber = tvNumber.getText().toString();
+                int currentIntNumber = Integer.parseInt(currentNumber);
+                if (currentIntNumber > 10) {
+                    currentIntNumber-=10;
+                    tvNumber.setText(String.format("%d", currentIntNumber));
+                }
+            }
+        });
+        btnCheck.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                counter++;
+                tvCounter.setText("מספר ניסיונות: " + counter);
+                String currentNumber = tvNumber.getText().toString();
+                int currentIntNumber = Integer.parseInt(currentNumber);
+                if (currentIntNumber < randomNumber) {
+                    if (Math.abs(randomNumber-currentIntNumber)>20)
+                        tvMessage.setText("המספר קטן מדי! "+ getString(R.string.frozen));
+                    else if (Math.abs(randomNumber-currentIntNumber)>10)
+                        tvMessage.setText("המספר קטן מדי! "+ getString(R.string.cold));
+                    else if (Math.abs(randomNumber-currentIntNumber)>5)
+                        tvMessage.setText("המספר קטן מדי! "+ getString(R.string.hot));
+                    else
+                        tvMessage.setText("המספר קטן מדי! "+ getString(R.string.boiling));
+
+
+                    tvMessage.setTextColor(ContextCompat.getColor(MainActivity.this, R.color.red));
+                    if (counter==10) {
+                        tvMessage.setText("הפסדת, השתמשת ב10 הניסיונות שלך. המספר שהוגרל הוא: " + randomNumber);
+                        btnPlus.setEnabled(false);
+                        btnMinus.setEnabled(false);
+                        btnCheck.setEnabled(false);
+                        btnPlus10.setEnabled(false);
+                        btnMinus10.setEnabled(false);
+                    }
+                }
+                else if (currentIntNumber > randomNumber) {
+                    if (Math.abs(randomNumber-currentIntNumber)>20)
+                        tvMessage.setText("המספר גדול מדי! "+ getString(R.string.frozen));
+                    else if (Math.abs(randomNumber-currentIntNumber)>10)
+                        tvMessage.setText("המספר גדול מדי! "+ getString(R.string.cold));
+                    else if (Math.abs(randomNumber-currentIntNumber)>5)
+                        tvMessage.setText("המספר גדול מדי! "+ getString(R.string.hot));
+                    else
+                        tvMessage.setText("המספר גדול מדי! "+ getString(R.string.boiling));
+
+                    tvMessage.setTextColor(ContextCompat.getColor(MainActivity.this, R.color.red));
+                    if (counter==10) {
+                        tvMessage.setText("הפסדת, השתמשת ב10 הניסיונות שלך. המספר שהוגרל הוא: " + randomNumber);
+                        btnPlus.setEnabled(false);
+                        btnMinus.setEnabled(false);
+                        btnCheck.setEnabled(false);
+                        btnPlus10.setEnabled(false);
+                        btnMinus10.setEnabled(false);
+                    }
+                }
+                else {
+                    tvMessage.setText("כל הכבוד! הצלחת!");
+                    tvMessage.setTextColor(ContextCompat.getColor(MainActivity.this, R.color.green));
+                    imgTrophy.setVisibility(View.VISIBLE);
+
+                    btnPlus.setEnabled(false);
+                    btnMinus.setEnabled(false);
+                    btnCheck.setEnabled(false);
+                    btnPlus10.setEnabled(false);
+                    btnMinus10.setEnabled(false);
+                }
+            }
+        });
+        btnNewGame.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                newGame();
             }
         });
 
     }
-    private void startNewGame() {
-        secretNumber= (int)(Math.random()*100)+1;
-        attempts = 0;
-
-        etGuess.setText("");
-        tvMessage.setText("הכנס מספר בין 1 ל-100 ונסה לנחש!");
-        btnGuess.setEnabled(true);
-        tvAttempts.setVisibility(VISIBLE);
-        tvAttempts.setText(getString(R.string.attemptCounter)+" "+ attempts);
-        btnGuess.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.lightBlue)));
-        btnPlayAgain.setVisibility(View.GONE);
-    }
-
-
-
-
-
-
 }
