@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -20,6 +21,7 @@ public class MainActivity extends AppCompatActivity {
     Button btnPlus, btnMinus, btnCheck, btnNewGame, btnPlus10, btnMinus10;
     TextView tvNumber, tvMessage, tvCounter;
     ImageView imgTrophy;
+    EditText etMinimum, etMaximum;
 
     // Game variables
     int counter, randomNumber;
@@ -38,14 +40,30 @@ public class MainActivity extends AppCompatActivity {
         initViews();
 
         initListeners();
+        btnPlus.setEnabled(false);
+        btnMinus.setEnabled(false);
+        btnPlus10.setEnabled(false);
+        btnMinus10.setEnabled(false);
+        btnCheck.setEnabled(false);
 
-        newGame();
+
+
+
     }
 
     private void newGame() {
         counter = 0;
-        randomNumber = (int)(Math.random()*100)+1; //1-100
-        tvNumber.setText(50+"");
+        String etMin= etMinimum.getText().toString();
+        String etMax= etMaximum.getText().toString();
+        int minNumber = Integer.parseInt(etMin);
+        int maxNumber = Integer.parseInt(etMax);
+        etMinimum.setEnabled(false);
+        etMaximum.setEnabled(false);
+
+
+
+        randomNumber = (int)(Math.random() * ((maxNumber - minNumber) + 1)) + minNumber;
+        tvNumber.setText((minNumber+maxNumber)/2 +"");
         tvCounter.setText("מספר ניסיונות: " + counter);
         tvMessage.setText("האם תצליח לנחש?");
 
@@ -74,6 +92,9 @@ public class MainActivity extends AppCompatActivity {
         tvCounter = findViewById(R.id.tvCounter);
 
         imgTrophy=findViewById(R.id.imgTrophy);
+
+        etMinimum = findViewById(R.id.etMinimum);
+        etMaximum = findViewById(R.id.etMaximum);
     }
 
     private void initListeners() {
@@ -83,10 +104,10 @@ public class MainActivity extends AppCompatActivity {
                 String currentNumber = tvNumber.getText().toString();
                 int currentIntNumber = Integer.parseInt(currentNumber);
                 // לא לעלות מעל 100
-                if (currentIntNumber < 100) {
+
                     currentIntNumber++;
                     tvNumber.setText(String.format("%d", currentIntNumber));
-                }
+
             }
         });
         btnMinus.setOnClickListener(new View.OnClickListener() {
@@ -95,10 +116,10 @@ public class MainActivity extends AppCompatActivity {
                 String currentNumber = tvNumber.getText().toString();
                 int currentIntNumber = Integer.parseInt(currentNumber);
                 // לא לרדת מתחת ל 1
-                if (currentIntNumber > 1) {
+
                     currentIntNumber--;
                     tvNumber.setText(String.format("%d", currentIntNumber));
-                }
+
             }
         });
         btnPlus10.setOnClickListener(new View.OnClickListener() {
@@ -106,10 +127,10 @@ public class MainActivity extends AppCompatActivity {
             public void onClick(View v) {
                 String currentNumber = tvNumber.getText().toString();
                 int currentIntNumber = Integer.parseInt(currentNumber);
-                if (currentIntNumber < 91) {
+
                     currentIntNumber+=10;
                     tvNumber.setText(String.format("%d", currentIntNumber));
-                }
+
             }
         });
         btnMinus10.setOnClickListener(new View.OnClickListener() {
@@ -117,10 +138,10 @@ public class MainActivity extends AppCompatActivity {
             public void onClick(View v) {
                 String currentNumber = tvNumber.getText().toString();
                 int currentIntNumber = Integer.parseInt(currentNumber);
-                if (currentIntNumber > 10) {
+
                     currentIntNumber-=10;
                     tvNumber.setText(String.format("%d", currentIntNumber));
-                }
+
             }
         });
         btnCheck.setOnClickListener(new View.OnClickListener() {
@@ -149,6 +170,12 @@ public class MainActivity extends AppCompatActivity {
                         btnCheck.setEnabled(false);
                         btnPlus10.setEnabled(false);
                         btnMinus10.setEnabled(false);
+                        etMinimum.setEnabled(true);
+                        etMaximum.setEnabled(true);
+                        etMinimum.setText("");
+                        etMaximum.setText("");
+                        etMinimum.setEnabled(true);
+                        etMaximum.setEnabled(true);
                     }
                 }
                 else if (currentIntNumber > randomNumber) {
@@ -169,6 +196,10 @@ public class MainActivity extends AppCompatActivity {
                         btnCheck.setEnabled(false);
                         btnPlus10.setEnabled(false);
                         btnMinus10.setEnabled(false);
+                        etMinimum.setText("");
+                        etMaximum.setText("");
+                        etMinimum.setEnabled(true);
+                        etMaximum.setEnabled(true);
                     }
                 }
                 else {
@@ -181,13 +212,21 @@ public class MainActivity extends AppCompatActivity {
                     btnCheck.setEnabled(false);
                     btnPlus10.setEnabled(false);
                     btnMinus10.setEnabled(false);
+                    etMinimum.setText("");
+                    etMaximum.setText("");
+                    etMinimum.setEnabled(true);
+                    etMaximum.setEnabled(true);
                 }
             }
         });
         btnNewGame.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                newGame();
+
+                if (!etMinimum.getText().toString().trim().isEmpty() && !etMaximum.getText().toString().trim().isEmpty())
+                    newGame();
+                else
+                    tvMessage.setText("כדי להתחיל את המשחק אתה חייב לבחור שני מספרים: אחד מינימלי והשני מקסימלי");
             }
         });
 
